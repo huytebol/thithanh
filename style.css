@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #1fa3ff;
+    margin: 0;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+}
+
+.profile-section {
+    display: flex;
+    gap: 20px;
+}
+
+.avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.info ul {
+    line-height: 1.7;
+    padding-left: 18px;
+}
+
+.circles {
+    display: flex;
+    margin-top: 15px;
+    gap: 15px;
+}
+
+.circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.blue { background: #3f75d9; }
+.red { background: #d93f3f; }
+.yellow { background: #f0c330; color: black; }
+
+.links a {
+    color: yellow;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+h2, h3 {
+    color: white;
+}
+
+.blink {
+    animation: colorBlink 1s infinite;
+}
+
+@keyframes colorBlink {
+    0%   { color: #ffffff; }
+    50%  { color: #ffe066; }
+    100% { color: #ffffff; }
+}
+
+/* ❄️ Snow Canvas */
+#snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}

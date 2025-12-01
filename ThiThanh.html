@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu bản thân</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="profile-section">
+            <img src="avatar.jfif" class="avatar">
+
+            <div class="info">
+                <h2 class="blink">Tóm tắt tiểu sử</h2>
+                <ul>
+                    <li><b>Họ tên:</b> Phạm Thị Thanh</li>
+                    <li><b>Ngày sinh:</b> 27/09/2008</li>
+                    <li><b>Quê quán:</b> Kim Sơn, Ninh Bình</li>
+                    <li><b>Cung hoàng đạo:</b> Thiên Bình</li>
+                    <li><b>Học tại:</b> Trường THPT Đinh Quán</li>
+                    <li><b>Môn học yêu thích:</b> Văn, Sử</li>
+                    <li><b>Sở thích:</b> Vẽ và đi chơi</li>
+                    <li><b>Ước mơ:</b> Trở thành giáo viên Mỹ thuật</li>
+                </ul>
+
+                <div class="circles">
+                    <div class="circles">
+    <div class="circle blue blink">Tiểu sử</div>
+    <div class="circle red blink">Đam mê</div>
+    <div class="circle yellow blink">Mục tiêu</div>
+</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Giới thiệu bản thân</h2>
+        <p>
+            Chào Thầy và các bạn! Sau đây em xin giới thiệu về bản thân mình.
+            Em tên là Phạm Thị Thanh. Em sinh ra và lớn lên ở Đồng Nai. Em là học sinh lớp 12a9, học trường THPT Định Quán. 
+            Em cực kỳ thích vẽ và em ước mơ mình sẽ trở thành một giáo viên dạy Mỹ thuật vẽ thật đẹp và dạy thật giỏi.
+            Cảm ơn mọi người đã chú ý đến phần giới thiệu của em. 
+        </p>
+
+        <h3>Facebook các bạn cùng lớp:</h3>
+        <ul class="links">
+            <li><a href="https://www.facebook.com/nguyen.van.952853">Lê Văn Nguyên</a></li>
+            <li><a href="https://www.facebook.com/nguyen.quynh.927098">Nguyễn Như Quỳnh</a></li>
+            <li><a href="https://www.facebook.com/ltcly28">Lương Thị Cẩm Ly</a></li>
+        </ul>
+
+    </div>
+ </div>
+
+    <!-- ❄️ Hiệu ứng tuyết rơi -->
+    <canvas id="snowCanvas"></canvas>
+    <script>
+        const canvas = document.getElementById("snowCanvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let flakes = [];
+
+        function SnowFlake() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.r = Math.random() * 3 + 1;
+            this.d = Math.random() + 1;
+        }
+
+        function createFlakes() {
+            for (let i = 0; i < 120; i++) {
+                flakes.push(new SnowFlake());
+            }
+        }
+
+        function drawFlakes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            for (let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            moveFlakes();
+        }
+
+        function moveFlakes() {
+            for (let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                f.y += Math.pow(f.d, 2) + 1;
+                if (f.y > canvas.height) {
+                    flakes[i] = new SnowFlake();
+                    flakes[i].y = 0;
+                }
+            }
+        }
+
+        function animateSnow() {
+            drawFlakes();
+            requestAnimationFrame(animateSnow);
+        }
+
+        createFlakes();
+        animateSnow();
+    </script>
+
+
+</body>
+</html>
